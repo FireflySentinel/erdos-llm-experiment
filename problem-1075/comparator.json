@@ -1,0 +1,11 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos1075.counterexamples_of_five_le",
+    "Erdos1075.not_erdos_1075_of_five_le",
+    "Erdos1075.not_erdos_1075"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

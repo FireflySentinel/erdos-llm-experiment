@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos917.exists_critical_graphs_density",
+    "Erdos917.constructionDensity_le_limsup",
+    "Erdos917.coefficient_comparisons",
+    "Erdos917.not_asymptotic_three_dvd",
+    "Erdos917.edgeCritical_extremal"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,176 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Counterexamples to Erdős Problem 1075"
+  description: >-
+    Erdős conjectured (Problem 1075 at erdosproblems.com) that for every fixed
+    r ≥ 3 there is a constant c_r > r^{-r} such that, for every ε > 0, every
+    sufficiently large r-uniform hypergraph on n vertices with at least
+    (1 + ε)(n/r)^r edges contains a subgraph on m vertices with at least
+    c_r m^r edges, where m = m(n) → ∞. This formalization proves that the
+    conjecture fails for every r ≥ 5: for every r ≥ 5 and every γ > r^{-r}
+    there are ε > 0 and arbitrarily large r-uniform hypergraphs with at least
+    (1 + ε)(N/r)^r edges in which every nonempty vertex set S spans fewer than
+    γ|S|^r edges. Consequently the assertion of Problem 1075 is false at each
+    uniformity r ≥ 5 and in its universal form. The base case r = 5 comes from
+    an explicit sequence of 5-uniform hypergraphs G_n on 2n + 7 vertices whose
+    Lagrangians exceed 5^{-5} and are at most 5^{-5} + 1/(4! n); blow-ups of
+    G_n give the counterexamples for r = 5, and adjoining r − 5 common vertices
+    to every edge lifts them to every r ≥ 6.
+  authors:
+    - "Qiyuan Gu"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Qiyuan Gu"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C65", "05C35", "05D05"]
+
+sources:
+  - title: "Counterexamples to Erdős Problem 1075"
+    authors:
+      - "Qiyuan Gu"
+    id: "hexagon:2611.01428"
+    type: "paper"
+    location: "https://hexagonmath.org/2611.01428"
+    relationship: "formalizes"
+    note: >-
+      The paper's Theorem 1 (the case r = 5), its extension to every r ≥ 5,
+      and the resulting failure of Problem 1075 are formalized. Earlier
+      versions of the paper and the Lean 4.33 version of this formalization
+      are in the Zenodo record https://doi.org/10.5281/zenodo.22667633.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Extremal problems on graphs and hypergraphs"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Hypergraph Seminar (Columbus, Ohio, 1972), Lecture Notes in Mathematics 411, Springer, 1974, pp. 75–84; https://users.renyi.hu/~p_erdos/1974-10.pdf"
+    relationship: "other"
+    note: "States, on p. 80, the conjecture that this formalization refutes for every r ≥ 5."
+  - title: "Erdős Problem #1075"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/1075"
+    relationship: "background"
+    note: "Problem collection entry giving the statement used here."
+  - title: "Hypergraphs do not jump"
+    authors:
+      - "Peter Frankl"
+      - "Vojtěch Rödl"
+    id: "doi:10.1007/BF02579215"
+    type: "paper"
+    location: "Combinatorica 4 (1984), 149–159"
+    relationship: "background"
+    note: "The Lagrangian of a hypergraph and its relation to the edge densities of blow-ups, as used in the proof."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/83397bad317ac2cf180ffd418f791b8613d1a78f/FormalConjectures/ErdosProblems/1075.lean"
+    relationship: "other"
+    note: >-
+      Formal Conjectures states Problem 1075 as `Erdos1075.erdos_1075`, with
+      proof `sorry`. `Erdos1075.not_erdos_1075` in Challenge.lean is the
+      negation of that statement, with Formal Conjectures' `H.IsUniform r`
+      (∀ e ∈ H, e.card = r) and `H.hypergraphInduce S` (H.filter (· ⊆ S))
+      written out in Mathlib terms; Formal Conjectures is not imported.
+  - id: "doi:10.5281/zenodo.22667633"
+    relationship: "other"
+    note: >-
+      The file erdos-1075-lean.zip in this Zenodo record is the same proof
+      development for Lean v4.33.0. This repository ports it to Lean v4.35.0
+      and the Lean module system and adds Challenge.lean and Solution.lean.
+
+status:
+  scope: >-
+    Formalized: the counterexamples for every r ≥ 5
+    (`Erdos1075.counterexamples_of_five_le`), the failure of the Problem 1075
+    assertion at each r ≥ 5 (`Erdos1075.not_erdos_1075_of_five_le`), and the
+    failure of the assertion for all r ≥ 3 (`Erdos1075.not_erdos_1075`). The
+    cases r = 3 and r = 4 are not addressed. The consequence that 5!/5^5 is a
+    non-jump for 5-uniform hypergraphs, mentioned in the paper, is not
+    formalized.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6 Astra"]
+      framework: "n/a"
+      tool_setup: >-
+        GPT-6 Astra proposed the construction and the Lagrangian bounds and
+        generated the Lean 4 proof development in Erdos1075/.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "n/a"
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Opus 5.5 ported the proof development from Lean v4.33.0 to
+        v4.35.0 and the Lean module system, and wrote Challenge.lean,
+        Solution.lean, comparator.json, the README and this file.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "Azure virtual machine for builds"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The construction, the proofs and the Lean development were produced with
+    GPT-6 Astra. Qiyuan Gu completed the paper and is responsible for the
+    content. The port to Lean v4.35.0 and the Palomar Challenge/Solution
+    packaging were produced with Claude Opus 5.5. Apart from the module
+    headers (`module`, `public import`, `@[expose] public section`) and one
+    Mathlib lemma renamed between the two Mathlib versions (`prod_le_prod` to
+    `prod_le_prod₀`), the files in Erdos1075/ are those of the Lean v4.33.0
+    version.
+
+fidelity:
+  divergences: >-
+    Hypergraphs are finite simple r-uniform families of r-element subsets of
+    Fin n, and the subgraph induced by S consists of the edges contained in
+    S. As in Formal Conjectures, m = m(n) → ∞ is expressed by an
+    m : ℕ → ℕ with Tendsto m atTop atTop and |S| = m n, chosen after ε; the
+    counterexamples in fact defeat every vertex set S of every size. The
+    threshold c > r^{-r} is written (r : ℝ)⁻¹ ^ r < c. No other divergences
+    are known.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5"
+  notes: >-
+    The statements in Challenge.lean were compared with the problem statement
+    at erdosproblems.com and with the Formal Conjectures statement. Comparator
+    accepts Solution.lean against Challenge.lean with the Lean kernel, NanoDa
+    and con-ron, using only propext, Quot.sound and Classical.choice.
+
+alignment:
+  namespace: "Erdos1075"
+  statements:
+    - source: "Theorem 1 (r = 5) and its lift to every r ≥ 5"
+      lean: "Erdos1075.counterexamples_of_five_le"
+      module: "Challenge"
+      status: "proved"
+      note: "Proved from Erdos1075.erdos1075_counterexamples in Erdos1075/Main.lean."
+    - source: "Problem 1075 at a fixed uniformity r ≥ 5"
+      lean: "Erdos1075.not_erdos_1075_of_five_le"
+      module: "Challenge"
+      status: "proved"
+      note: "The counterexamples with γ = c contradict the assertion for any m with m n → ∞."
+    - source: "Problem 1075 (all r ≥ 3); Formal Conjectures `Erdos1075.erdos_1075`"
+      lean: "Erdos1075.not_erdos_1075"
+      module: "Challenge"
+      status: "proved"
+      note: "Specializes the assertion to r = 5."
+
+acknowledgements: >-
+  Built on Mathlib. The statement of Problem 1075 follows erdosproblems.com
+  and the Formal Conjectures project.

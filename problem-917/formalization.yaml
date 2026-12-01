@@ -1,0 +1,234 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Dense critical graphs and Erdős Problem 917"
+  description: >-
+    Let f_k(n) be the largest number of edges of a k-critical graph on n
+    vertices. Erdős asked (Problem 917 at erdosproblems.com) whether
+    f_k(n) ~ (1/2)(1 − 1/⌊k/3⌋) n² for fixed k ≥ 6; the formula was known to
+    fail when 3 ∤ k, by constructions of Toft and Stiebitz. This
+    formalization proves that for every k ≥ 8 there are k-critical graphs
+    G_s with |V(G_s)| → ∞ and e(G_s)/|V(G_s)|² tending to
+    (k − 4)/(2(k − 2)) for even k and (k − 5)/(2(k − 3)) for odd k, so that
+    limsup f_k(n)/n² is at least this density. For every k ≥ 8 with k ≠ 9
+    the density exceeds Toft's coefficient, the best lower bound known
+    before, and Erdős's coefficient (1/2)(1 − 1/⌊k/3⌋); in particular the
+    asymptotic formula of Problem 917 fails for every k ≥ 12 divisible by
+    three. The same conclusions are proved for the extremal function defined
+    with edge-deletion criticality. The construction joins copies of a
+    colouring module of Pegden along a saturated graph of small maximum
+    degree; the saturated graphs are constructed over finite fields.
+  authors:
+    - "Qiyuan Gu"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Qiyuan Gu"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C15", "05C35"]
+
+sources:
+  - title: "Dense critical graphs from saturated graphs"
+    authors:
+      - "Qiyuan Gu"
+    id: "doi:10.5281/zenodo.22569201"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.22569201"
+    relationship: "formalizes"
+    note: >-
+      Theorem 1 and Corollary 2 of the paper are formalized. The paper uses
+      Theorem 7 of Alon, Erdős, Holzman and Krivelevich for the saturated
+      graphs; the Lean proof constructs them directly (see the AEHK entry).
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Problems and results in chromatic graph theory"
+    authors:
+      - "Paul Erdős"
+    type: "paper"
+    location: "Proof Techniques in Graph Theory (Proc. Second Ann Arbor Graph Theory Conf., 1968), Academic Press, 1969, 27–35; https://www.renyi.hu/~p_erdos/1969-13.pdf"
+    relationship: "other"
+    note: "Asks, on p. 28, the question whose asymptotic formula is refuted here for k ≥ 12 divisible by three."
+  - title: "Erdős Problem #917"
+    authors:
+      - "Thomas F. Bloom"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/917"
+    relationship: "background"
+    note: "Problem collection entry; records the earlier failure of the formula for k not divisible by three."
+  - title: "On the maximal number of edges of critical k-chromatic graphs"
+    authors:
+      - "Bjarne Toft"
+    type: "paper"
+    location: "Studia Sci. Math. Hungar. 5 (1970), 461–470"
+    relationship: "background"
+    note: "Earlier lower bounds; Toft's coefficient b_k is `Erdos917.toftCoefficient`."
+  - title: "Subgraphs of colour-critical graphs"
+    authors:
+      - "Michael Stiebitz"
+    type: "paper"
+    location: "Combinatorica 7 (1987), 303–312"
+    relationship: "background"
+    note: "Constructions disproving the formula for k not divisible by three, as recorded at erdosproblems.com."
+  - title: "Critical graphs without triangles: an optimum density construction"
+    authors:
+      - "Wesley Pegden"
+    id: "arXiv:1101.4417"
+    type: "paper"
+    location: "Combinatorica 33 (2013), 495–512"
+    relationship: "background"
+    note: "Source of the colouring module (Lemma 2.5); Erdos917/General/Module.lean proves the version used here, for critical factors and any palette of at least three colours."
+  - title: "On k-saturated graphs with restrictions on the degrees"
+    authors:
+      - "Noga Alon"
+      - "Paul Erdős"
+      - "Ron Holzman"
+      - "Michael Krivelevich"
+    type: "paper"
+    location: "J. Graph Theory 23 (1996), 1–20"
+    relationship: "background"
+    note: >-
+      The paper cites Theorem 7 for saturated graphs of sublinear maximum
+      degree. The Lean development does not use it: PrimePowerModel.lean and
+      TriangleModel.lean construct the required saturated graphs over finite
+      fields and prove their saturation and exact maximum degree.
+  - title: "On the maximum number of edges in k-critical graphs"
+    authors:
+      - "C. Luo"
+      - "J. Ma"
+      - "T. Yang"
+    id: "doi:10.1017/S0963548323000238"
+    type: "paper"
+    location: "Combin. Probab. Comput. 32 (2023), 900–911"
+    relationship: "background"
+    note: "Notation b_k = 1/2 − 3/(2k − δ_k) for Toft's coefficients."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/f14f9106abe9e88d45ba81c98f9e20c6d023992c/FormalConjectures/ErdosProblems/917.lean"
+    relationship: "other"
+    note: >-
+      Formal Conjectures states the remaining case of the third question as
+      `Erdos917.erdos_917.variants.three_dvd`, with proof `sorry`.
+      `Erdos917.not_asymptotic_three_dvd` in Challenge.lean is its negation,
+      with Formal Conjectures' `IsKCritical` and `f` replaced by the
+      Mathlib-only `Erdos917.IsCritical` (every proper subgraph is
+      (k − 1)-colourable) and `Erdos917.f`. For finite graphs the two notions
+      of criticality agree, as the Formal Conjectures docstring notes; that
+      equivalence is not formalized here, and Formal Conjectures is not
+      imported.
+  - id: "doi:10.5281/zenodo.22569201"
+    relationship: "other"
+    note: >-
+      The file erdos-917-lean.zip in this Zenodo record is the same proof
+      development for Lean v4.33.0. This repository ports it to Lean v4.35.0
+      and the Lean module system and adds Challenge.lean and Solution.lean.
+
+status:
+  scope: >-
+    Formalized for every k ≥ 8: the k-critical graph sequences with limiting
+    density c_k (`Erdos917.exists_critical_graphs_density`) and the bound
+    limsup f_k(n)/n² ≥ c_k (`Erdos917.constructionDensity_le_limsup`); for
+    k ≥ 8, k ≠ 9, the inequalities c_k > b_k and c_k > (1/2)(1 − 1/⌊k/3⌋) and
+    the failure of f_k(n) ~ (1/2)(1 − 1/⌊k/3⌋) n²
+    (`Erdos917.coefficient_comparisons`); the failure of the formula for some
+    k ≥ 6 divisible by three (`Erdos917.not_asymptotic_three_dvd`); and the
+    limsup bound and failure of the formula for the edge-deletion extremal
+    function (`Erdos917.edgeCritical_extremal`). Not addressed: the formula
+    for k = 6 (the second question of Problem 917) and k = 9, and upper bounds
+    on f_k(n).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["GPT-6 Astra"]
+      framework: "n/a"
+      tool_setup: >-
+        GPT-6 Astra proposed the construction of critical graphs and the
+        density estimates and generated the Lean 4 proof development in
+        Erdos917/.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "not tracked"
+      prompting_notes: "n/a"
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Opus 5.5 ported the proof development from Lean v4.33.0 to
+        v4.35.0 and the Lean module system, and wrote Challenge.lean,
+        Solution.lean, comparator.json, the README and this file.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "Azure virtual machine for builds"
+      prompting_notes: "n/a"
+  spend_usd: "not tracked"
+  notes: >-
+    The construction, the proofs and the Lean development were produced with
+    GPT-6 Astra. Qiyuan Gu completed the paper and is responsible for the
+    content. The port to Lean v4.35.0 and the Palomar Challenge/Solution
+    packaging were produced with Claude Opus 5.5. Apart from the module
+    headers (`module`, `public import`, `@[expose] public section`) and the
+    removal of the `private` modifier from eleven auxiliary definitions in
+    Geometry.lean, General/Degrees.lean and General/TriangleModel.lean, the
+    files in Erdos917/ are those of the Lean v4.33.0 version.
+
+fidelity:
+  divergences: >-
+    Graphs are SimpleGraph (Fin n). f_k(n) is a supremum of edge counts and
+    is 0 when no k-critical graph on n vertices exists. The problem's wording
+    defines criticality by edge deletion, which admits isolated vertices; the
+    main statements use the standard notion (every proper subgraph is
+    (k − 1)-colourable), and the edge-deletion version is stated separately
+    through `Erdos917.fk`. Asymptotic equivalence is Mathlib's
+    Asymptotics.IsEquivalent. The paper's appeal to Alon, Erdős, Holzman and
+    Krivelevich for saturated graphs is replaced by an explicit construction.
+    No other divergences are known.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Claude Opus 5.5"
+  notes: >-
+    The statements in Challenge.lean were compared with the problem statement
+    at erdosproblems.com and with the Formal Conjectures statements. Comparator
+    accepts Solution.lean against Challenge.lean with the Lean kernel, NanoDa
+    and con-ron, using only propext, Quot.sound and Classical.choice.
+
+alignment:
+  namespace: "Erdos917"
+  statements:
+    - source: "Theorem 1"
+      lean: "Erdos917.exists_critical_graphs_density"
+      module: "Challenge"
+      status: "proved"
+      note: "From Erdos917.dense_critical_graphs in Erdos917/General/Main.lean."
+    - source: "Proof of Corollary 2: limsup f_k(n)/n² ≥ c_k"
+      lean: "Erdos917.constructionDensity_le_limsup"
+      module: "Challenge"
+      status: "proved"
+      note: "For every k ≥ 8."
+    - source: "Corollary 2"
+      lean: "Erdos917.coefficient_comparisons"
+      module: "Challenge"
+      status: "proved"
+      note: "For k ≥ 8, k ≠ 9; the failure of the formula covers both 3 ∣ k (new for k ≥ 12) and 3 ∤ k."
+    - source: "Problem 917, third question, case 3 ∣ k; Formal Conjectures `erdos_917.variants.three_dvd`"
+      lean: "Erdos917.not_asymptotic_three_dvd"
+      module: "Challenge"
+      status: "proved"
+      note: "Uses k = 12."
+    - source: "Corollary 2 with edge-deletion criticality"
+      lean: "Erdos917.edgeCritical_extremal"
+      module: "Challenge"
+      status: "proved"
+      note: "From Erdos917.fk_limsup_ge_density and Erdos917.corollary_two in Erdos917/General/Comparisons.lean."
+
+acknowledgements: >-
+  Built on Mathlib. The statement of Problem 917 follows erdosproblems.com and
+  the Formal Conjectures project.
