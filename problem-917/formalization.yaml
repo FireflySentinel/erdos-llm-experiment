@@ -20,10 +20,10 @@ project:
     colouring module of Pegden along a saturated graph of small maximum
     degree; the saturated graphs are constructed over finite fields.
   authors:
-    - "Qiyuan Gu"
+    - "Alex Gu"
   license: "Apache-2.0"
   responsible_maintainers:
-    - "Qiyuan Gu"
+    - "Alex Gu"
 
 classification:
   arxiv: ["math.CO"]
@@ -32,7 +32,7 @@ classification:
 sources:
   - title: "Dense critical graphs from saturated graphs"
     authors:
-      - "Qiyuan Gu"
+      - "Alex Gu"
     id: "doi:10.5281/zenodo.22569201"
     type: "paper"
     location: "https://doi.org/10.5281/zenodo.22569201"
@@ -144,35 +144,21 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["GPT-6 Astra"]
-      framework: "n/a"
+      models: ["GPT-6 Astra", "Claude Opus 5.5"]
+      framework: "internal agent harness"
       tool_setup: >-
-        GPT-6 Astra proposed the construction of critical graphs and the
-        density estimates and generated the Lean 4 proof development in
-        Erdos917/.
+        Obtained with an internal agent harness using GPT-6 Astra and Claude
+        Opus 5.5.
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "not tracked"
       prompting_notes: "n/a"
-    - method: "agent"
-      models: ["Claude Opus 5.5"]
-      framework: "Claude Code"
-      tool_setup: >-
-        Claude Opus 5.5 ported the proof development from Lean v4.33.0 to
-        v4.35.0 and the Lean module system, and wrote Challenge.lean,
-        Solution.lean, comparator.json, the README and this file.
-      cost:
-        wall_time: "not tracked"
-        spend_usd: "subscription-based"
-        hardware: "Azure virtual machine for builds"
-      prompting_notes: "n/a"
   spend_usd: "not tracked"
   notes: >-
-    The construction, the proofs and the Lean development were produced with
-    GPT-6 Astra. Qiyuan Gu completed the paper and is responsible for the
-    content. The port to Lean v4.35.0 and the Palomar Challenge/Solution
-    packaging were produced with Claude Opus 5.5. Apart from the module
+    The results and the Lean development were obtained with an internal agent
+    harness using GPT-6 Astra and Claude Opus 5.5. Alex Gu is responsible for
+    the content. Apart from the module
     headers (`module`, `public import`, `@[expose] public section`) and the
     removal of the `private` modifier from eleven auxiliary definitions in
     Geometry.lean, General/Degrees.lean and General/TriangleModel.lean, the
