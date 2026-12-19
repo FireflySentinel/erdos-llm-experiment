@@ -1,3 +1,5 @@
+This repository collects raw research output, it is not actively maintained. The Lean formalizations are used for checking. They are correct as far as they go, but they may be incomplete, and they may not match the current version of the corresponding paper, since the papers are revised separately.
+
 **Disclaimer** *This repository contains work-in-progress, written largely by LLM. Its content has not been satisfactorily vetted. All claims should be understood as tentative, pending verification.* Novel mathematical ideas should be attributed to GPT-6 Astra.
 
 #### Current project status ####
